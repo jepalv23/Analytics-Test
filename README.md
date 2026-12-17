@@ -1,121 +1,88 @@
-# Analytics-Test
-# CFB Data Pipeline
+<div align="center">
 
-A Python data pipeline for collecting, cleaning, storing, and analyzing
-college football statistics.
+# 🧹 SimSweep 📱
 
-The project combines structured college football data with NCAA statistics
-to create a normalized dataset suitable for statistical analysis,
-visualization, and machine learning.
+### Your MacBook called. It wants its 80 GB back.
 
-## Goals
+![Platform](https://img.shields.io/badge/macOS-14%2B-000000?style=for-the-badge&logo=apple&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-6-F05138?style=for-the-badge&logo=swift&logoColor=white)
+![Status](https://img.shields.io/badge/status-concept-8957e5?style=for-the-badge)
 
-The project is designed to answer questions such as:
+**A tiny command-line tool that finds and clears the space Xcode quietly hoards.**
 
-- Which teams have the most efficient offenses?
-- Which defenses generate the most turnovers?
-- How do teams perform against ranked opponents?
-- Which players lead the country in passing, rushing, and receiving?
-- How do conferences compare?
-- How does a team's performance change throughout a season?
-- Which statistics correlate most strongly with winning?
-- Can historical statistics be used to predict game outcomes?
+[✨ Features](#-features) • [🚀 Quick start](#-quick-start) • [🛡️ Safety](#️-safety-first) • [🗺️ Roadmap](#️-roadmap)
+
+</div>
 
 ---
 
-## Data Sources
+## 😩 The problem
 
-### NCAA
+You build one iPhone app. Months later, old simulators, build caches and device support files are filling your disk, and macOS just calls it "System Data".
 
-NCAA statistics are used for official individual and team statistical
-categories.
+## ✨ Features
 
-Examples include:
+| | Feature | What it does |
+|:-:|:--|:--|
+| 🔍 | **Deep scan** | Shows where your disk space went, biggest first |
+| 📱 | **Simulator cleanup** | Finds simulators you no longer use |
+| 🏗️ | **DerivedData purge** | Clears stale build caches |
+| 🕰️ | **Age filter** | Only touches what you haven't used lately |
+| 👀 | **Dry run** | Previews everything before deleting |
 
-- Passing yards
-- Passing touchdowns
-- Rushing yards
-- Rushing touchdowns
-- Receiving yards
-- Total offense
-- Scoring offense
-- Scoring defense
-- Turnover margin
-- Third-down conversion
-- Red-zone offense
-- Sacks
-- Tackles for loss
+## 🚀 Quick start
 
-The NCAA provides separate individual and team statistical categories
-for FBS football.
+```bash
+brew install your-username/tap/simsweep
 
-Source:
+simsweep scan
+simsweep clean --older-than 30d --dry-run
+simsweep clean --older-than 30d
+```
 
-https://www.ncaa.com/stats/football/FBS
+## 🖥️ Sneak preview
 
-### College Football Data
+```console
+$ simsweep scan
 
-College Football Data provides structured data through a REST API.
+  CATEGORY              SIZE       LAST USED
+  DerivedData           31.4 GB    3 weeks ago
+  iOS Simulators        27.9 GB    5 months ago
+  Device Support        18.2 GB    1 year ago
+  Archives               6.5 GB    2 months ago
+  ─────────────────────────────────────────────
+  Reclaimable           84.0 GB
+```
 
-The API provides:
+## ⚙️ How it works
 
-- Games
-- Teams
-- Players
-- Rosters
-- Game statistics
-- Season statistics
-- Play-by-play
-- Rankings
-- Recruiting
-- Advanced statistics
+```mermaid
+flowchart LR
+    A[🔍 Scan] --> B[📊 Rank by size] --> C[👀 Preview] --> D{Confirm?}
+    D -->|yes| E[🧹 Clean]
+    D -->|no| F[✋ Nothing changes]
+```
 
-The API supports historical game data going back to the 19th century,
-while team/player statistical coverage is narrower depending on the
-dataset.
+## 🛡️ Safety first
 
-Source:
+> [!IMPORTANT]
+> SimSweep never deletes anything without showing it to you and asking first.
 
-https://api.collegefootballdata.com/
+> [!WARNING]
+> Archives can hold the debug symbols for apps you've shipped, so they are skipped unless you pass `--include-archives`.
 
-An API key is required for protected operations.
+## 🗺️ Roadmap
 
-The key is supplied through:
-
-    CFBD_API_KEY
-
-and is never committed to the repository.
+- [x] Disk usage scan
+- [x] Dry-run mode
+- [ ] Menu bar app
+- [ ] Weekly scheduled cleanup
+- [ ] "Low disk space" notifications
 
 ---
 
-## Architecture
+<div align="center">
 
-```text
-                    DATA SOURCES
-                         │
-            ┌────────────┴────────────┐
-            │                         │
-            ▼                         ▼
-       NCAA Statistics          CFBD API
-            │                         │
-            └────────────┬────────────┘
-                         │
-                         ▼
-                  INGESTION LAYER
-                         │
-                         ▼
-                    RAW DATA
-                         │
-                         ▼
-                  TRANSFORMATION
-                         │
-                         ▼
-                  NORMALIZATION
-                         │
-                         ▼
-                    DATABASE
-                         │
-              ┌──────────┼──────────┐
-              │          │          │
-              ▼          ▼          ▼
-           Analysis   Exports    Notebooks
+**Made with ☕ and a very full SSD**
+
+</div>
